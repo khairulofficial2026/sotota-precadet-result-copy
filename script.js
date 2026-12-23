@@ -472,7 +472,6 @@ function buildReportCardHTML(row){
         </div>
         <div class="nt-qrbox">
           <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data=${encodeURIComponent(qrText)}" alt="QR">
-          <small>${typeof SITE_URL !== "undefined" ? SITE_URL : ""}</small>
         </div>
       </div>
       <div class="nt-sign">
@@ -481,7 +480,7 @@ function buildReportCardHTML(row){
         <div><span>Principal Signature</span></div>
       </div>
     </div>
-    <div class="nt-issue-out">Issue Date & Time: ${new Date().toLocaleString("en-GB")}</div>
+    <div class="nt-below"><span class="nt-web">${typeof SITE_URL !== "undefined" ? SITE_URL : ""}</span><span>Issue Date & Time: ${new Date().toLocaleString("en-GB")}</span></div>
   </div>`;
 }
 

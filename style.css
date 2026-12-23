@@ -289,3 +289,6 @@ select.input{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://ww
 .nt-qrbox img{width:130px;height:130px}
 .nt-qrbox small{display:block;font-size:10px;color:#666;word-break:break-all;max-width:150px}
 .nt-issue-out{text-align:right;color:#9aa3ad;font-size:11px;padding:4px 2px 0;font-family:"TimesMarksheet","Times New Roman",serif}
+
+.nt-inner{border:none !important}
+.nt-below{display:flex;justify-content:space-between;color:#9aa3ad;font-size:11px;padding:4px 2px 0;font-family:"TimesMarksheet","Times New Roman",serif}
