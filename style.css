@@ -237,3 +237,37 @@ select.input{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://ww
   padding:8px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);}
 .lang-toggle:active{transform:scale(.96);}
 @media print{.lang-toggle{display:none !important;}}
+
+/* New marksheet template (copy repo) */
+.nt-outer{border:3px solid #3d8b37 !important;background:#fff;color:#000;font-family:Georgia,serif}
+.nt-inner{padding:18px 22px}
+.nt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.nt-profile{width:110px;height:120px;object-fit:cover;border:2px solid #7cb342;border-radius:6px}
+.nt-title{text-align:center;flex:1}
+.nt-title h2{color:#2e7d32;margin:0;font-size:30px}
+.nt-title p{margin:2px 0;font-size:16px}
+.nt-exam{font-weight:bold}
+.nt-logo{width:105px;height:105px;object-fit:contain;border:2px solid #7cb342;border-radius:6px;margin-top:6px}
+.nt-grade{border-collapse:collapse;font-size:13px}
+.nt-grade th,.nt-grade td{border:1px solid #000;padding:2px 8px;text-align:center}
+.nt-academic{text-align:center;font-size:22px;text-decoration:underline;margin:10px 0 14px;letter-spacing:1px}
+.nt-info{display:flex;justify-content:space-between;gap:30px;margin-bottom:14px;font-size:16px}
+.nt-info table{border-collapse:collapse}
+.nt-info td{padding:2px 4px}
+.nt-marks{width:100%;border-collapse:collapse;font-size:15px}
+.nt-marks th{background:#dff2d8;border:1px solid #000;padding:6px 4px}
+.nt-marks td{border:1px solid #000;padding:5px 6px;text-align:center}
+.nt-marks .nt-sub{text-align:left}
+.nt-total td{background:#dff2d8;font-weight:bold}
+.nt-bottom{display:flex;gap:24px;margin-top:16px;align-items:flex-start}
+.nt-status{border-collapse:collapse;font-size:14px;min-width:210px}
+.nt-status th{background:#f3d9ec;border:1px solid #000;padding:4px 8px}
+.nt-status td{border:1px solid #000;padding:4px 8px;text-align:center}
+.nt-behavior{flex:1}
+.nt-behavior table{border-collapse:collapse;font-size:14px;width:100%}
+.nt-behavior th{background:#dff2d8;border:1px solid #000;padding:4px}
+.nt-behavior td{border:1px solid #000;padding:4px 8px}
+.nt-tick{width:34px;text-align:center;font-weight:bold}
+.nt-sign{display:flex;justify-content:space-between;margin-top:56px;font-weight:bold;font-size:15px}
+.nt-sign span{border-top:2px solid #000;padding-top:4px}
+.nt-footer{margin-top:14px}

@@ -390,86 +390,96 @@ function buildReportCardHTML(row){
   const studentId = row["id"] || row["student id"] || "";
   const passFail = passed ? (bn ? "উত্তীর্ণ" : "Passed") : (bn ? "অনুত্তীর্ণ" : "Failed");
 
+  const enLabel = k => (typeof SUBJECT_LABELS_EN !== "undefined" && SUBJECT_LABELS_EN[k]) || k;
   const subjectRows = s.items.map(it => `
     <tr>
-      <td class="ms-sub">${subjectLabel(it.key)}</td>
-      <td>${toBnDigits(it.max)}</td>
-      <td>${it.mt2 === null ? "–" : toBnDigits(it.mt2)}</td>
-      <td>${toBnDigits(it.sem)}</td>
-      <td class="ms-obt">${toBnDigits(it.total)}</td>
-      <td>${toBnDigits(Math.round(it.pct))}%</td>
-      <td class="${it.result === "FAIL" ? "ms-fail" : ""}">${noGrade ? (bn ? (it.result === "FAIL" ? "ফেল" : "পাস") : it.result) : it.grade}</td>
-      <td>${noGrade ? "-" : toBnDigits(it.point.toFixed(2))}</td>
+      <td class="nt-sub">${it.key === "__attendance" ? "Attendance" : enLabel(it.key)}</td>
+      <td>${it.max}</td>
+      <td>${it.mt2 === null ? "–" : it.mt2}</td>
+      <td>${it.sem}</td>
+      <td>${it.total}</td>
+      <td>${Math.round(it.pct)}%</td>
+      <td class="${it.result === "FAIL" ? "ms-fail" : ""}">${it.grade}</td>
+      <td>${it.point.toFixed(1)}</td>
     </tr>`).join("");
-
   const gradeRows = getCfg().scale.map(g =>
-    `<tr><td>${g.grade}</td><td>${toBnDigits(g.min)} - ${toBnDigits(g.max)}</td><td>${toBnDigits(Number(g.point).toFixed(2))}</td></tr>`).join("");
-
+    `<tr><td>${g.min}-${g.max}</td><td>${g.grade}</td><td>${Number(g.point).toFixed(1)}</td></tr>`).join("");
+  const attItem = s.items.find(it => it.key === "__attendance");
+  const present = attItem ? attItem.sem : "-";
+  const absent = attItem ? (100 - attItem.sem) : "-";
+  const classEn = (row["class"] || "").replace("ক্যাডেট ফাইভ", "Cadet-5").replace("CADET-", "Cadet-");
+  const nameEn = (row["name"] || "-").split("(")[0].trim();
 
   return `
-  <div class="report-outer" style="--sign-t:${sizeCfg().teacher}px;--sign-p:${sizeCfg().principal}px;--qr:${sizeCfg().qr}px;">
-    <div class="report-inner">
-      <div class="ms-header">
-        <img class="ms-logo" src="${typeof SCHOOL_LOGO !== "undefined" ? SCHOOL_LOGO : "logo.png"}" alt="" onerror="this.style.display='none'">
-        ${serial ? `<div class="ms-serial">SLNo-<b>${serial}</b></div>` : ""}
-        <h2 class="ms-school">${schoolName()}</h2>
-        <p class="ms-addr">${schoolAddress()}</p>
-        <p class="ms-addr">${contactLine()}</p>
-        <p class="ms-exam"><span>${examLabel()}</span></p>
-        <p class="ms-cls"><span>${classDisplay(row["class"] || "")}</span></p>
+  <div class="report-outer nt-outer">
+    <div class="report-inner nt-inner">
+      <div class="nt-head">
+        <img class="nt-profile" src="profile.jpg" alt="">
+        <div class="nt-title">
+          <h2>Sotota Pre Cadet School</h2>
+          <p>Nalin Bazar, Gopalpur, Tangail</p>
+          <p class="nt-exam">3<sup>rd</sup> Semester Result</p>
+          <img class="nt-logo" src="${typeof SCHOOL_LOGO !== "undefined" ? SCHOOL_LOGO : "logo.png"}" alt="" onerror="this.style.display='none'">
+        </div>
+        <table class="nt-grade"><tr><th>Range</th><th>Grade</th><th>GP</th></tr>${gradeRows}</table>
       </div>
-
-      <div class="ms-top">
-        <table class="ms-info">
-          <tr><td colspan="3" class="ms-pub">${bn ? "শিক্ষার্থীর তথ্য" : "Student Information"}</td></tr>
-          <tr><td>${bn ? "নাম" : "Name"}</td><td class="ms-colon">:</td><td>${row["name"] || "-"}</td></tr>
-          ${father ? `<tr><td>${bn ? "পিতার নাম" : "Father's Name"}</td><td class="ms-colon">:</td><td>${father}</td></tr>` : ""}
-          ${mother ? `<tr><td>${bn ? "মাতার নাম" : "Mother's Name"}</td><td class="ms-colon">:</td><td>${mother}</td></tr>` : ""}
-          <tr><td>${bn ? "শ্রেণি" : "Class"}</td><td class="ms-colon">:</td><td>${classDisplay(row["class"] || "")}${section ? `<span class="ms-sec">${bn ? "শাখা :" : "Section :"} <b>${section}</b></span>` : ""}</td></tr>
-          <tr><td>${bn ? "রোল" : "Roll"}</td><td class="ms-colon">:</td><td>${toBnDigits(row["roll"] || "-")}</td></tr>
-          <tr><td>${bn ? "শিক্ষাবর্ষ" : "Session"}</td><td class="ms-colon">:</td><td>${toBnDigits(session)}${studentId ? `<span class="ms-sec">${bn ? "আইডি :" : "ID :"} <b>${digits(studentId)}</b></span>` : ""}</td></tr>
+      <div class="nt-academic">ACADEMIC RESULT</div>
+      <div class="nt-info">
+        <table>
+          <tr><td>Student Name</td><td>:</td><td><b>${nameEn}</b></td></tr>
+          <tr><td>Father's Name</td><td>:</td><td><b>${father || "-"}</b></td></tr>
+          <tr><td>Mother's Name</td><td>:</td><td><b>${mother || "-"}</b></td></tr>
+          <tr><td>Student Roll</td><td>:</td><td><b>${String(row["roll"] || "-").padStart(2, "0")}</b></td></tr>
+          <tr><td>Class</td><td>:</td><td><b>${classEn}</b></td></tr>
         </table>
-        ${noGrade ? "" : `<table class="ms-grade"><tr><th>${bn ? "গ্রেড" : "Grade"}</th><th>${bn ? "নম্বর (%)" : "Marks (%)"}</th><th>${bn ? "পয়েন্ট" : "Point"}</th></tr>${gradeRows}</table>`}
+        <table>
+          <tr><td>Exam</td><td>:</td><td><b>Third Semester</b></td></tr>
+          <tr><td>Year Session</td><td>:</td><td><b>${session}</b></td></tr>
+          <tr><td>Group</td><td>:</td><td><b>${section || "A"}</b></td></tr>
+          <tr><td>Merit Position</td><td>:</td><td><b>${meritText}</b></td></tr>
+          ${serial ? `<tr><td>SL No</td><td>:</td><td><b>${serial}</b></td></tr>` : ""}
+        </table>
       </div>
-
-      <div class="ms-grade-title">${bn ? "গ্রেড শিট" : "Grade Sheet"}</div>
-      <table class="ms-marks">
-        <colgroup><col style="width:30%"><col style="width:10%"><col style="width:9%"><col style="width:12%"><col style="width:11%"><col style="width:9%"><col style="width:9%"><col style="width:10%"></colgroup>
+      <table class="nt-marks">
         <tr>
-          <th rowspan="2">${bn ? "বিষয়ের নাম" : "Name Of Subject"}</th>
-          <th rowspan="2">${bn ? "পূর্ণমান" : "Full Marks"}<br><small class="ms-head-total">(${toBnDigits(s.totalMax)})</small></th>
-          <th colspan="2">${bn ? "প্রাপ্ত নম্বর" : "Obtaining Marks"}</th>
-          <th rowspan="2">${bn ? "মোট নম্বর" : "Total marks"}</th>
-          <th rowspan="2">${bn ? "নম্বর (%)" : "Marks (%)"}</th>
-          <th rowspan="2">${bn ? "লেটার গ্রেড" : "Letter Grade"}</th>
-          <th rowspan="2">${bn ? "গ্রেড পয়েন্ট" : "Grade Point"}</th>
+          <th rowspan="2">Name Of Subject</th><th rowspan="2">Full<br>Marks</th>
+          <th colspan="2">Obtaining Marks</th><th rowspan="2">Total<br>marks</th>
+          <th rowspan="2">Marks<br>(%)</th><th rowspan="2">Letter<br>Grade</th><th rowspan="2">Grade<br>Point</th>
         </tr>
-        <tr>
-          <th>${bn ? "মডেল টেস্ট" : "Model"}</th>
-          <th>${bn ? "সেমিস্টার" : "Semester"}</th>
-        </tr>
+        <tr><th>Model</th><th>Semester</th></tr>
         ${subjectRows}
+        <tr class="nt-total"><td>Total Exam Marks</td><td>${s.totalMax}</td><td colspan="2">${s.totalObtained}</td><td></td><td></td><td></td><td></td></tr>
       </table>
-
-      <div class="ms-summary">
-        <div><span>${bn ? "মোট প্রাপ্ত নম্বর" : "Total Marks"}</span><b class="ms-sum-total">${toBnDigits(s.totalObtained)}</b></div>
-        <div><span>${bn ? "জিপিএ" : "GPA"}</span><b class="ms-sum-gpa">${noGrade ? "-" : s.avgGPA.toFixed(2)}</b></div>
-        <div><span>${bn ? "লেটার গ্রেড" : "Letter Grade"}</span><b class="ms-sum-grade">${noGrade ? (bn ? (passed ? "পাস" : "ফেল") : (passed ? "PASS" : "FAIL")) : gradeFromGPA(s.avgGPA)}</b></div>
-        <div><span>${bn ? "মেধাক্রম" : "Merit"}</span><b class="ms-sum-merit">${meritText} (${passFail})</b>${showExcellent ? ` <span class="ms-badge">🌟 ${bn ? "চমৎকার" : "Excellent"}</span>` : ""}</div>
+      <div class="nt-bottom">
+        <table class="nt-status">
+          <tr><th>Result Status</th><th>${passed ? "Passed" : "Failed"}</th></tr>
+          <tr><td>Merit Position</td><td>${rank || "-"}</td></tr>
+          <tr><td>GPA</td><td>${s.avgGPA.toFixed(2)}</td></tr>
+          <tr><td>Failed Subject</td><td>${s.failCount}</td></tr>
+          <tr><td>Working Days</td><td>100</td></tr>
+          <tr><td>Total Present</td><td>${present}</td></tr>
+          <tr><td>Total Absent</td><td>${absent}</td></tr>
+        </table>
+        <div class="nt-behavior">
+          <table>
+            <tr><th colspan="3">More and Behavior Evaluation</th></tr>
+            <tr><td>Excellent</td><td class="nt-tick">${s.avgGPA >= 4.5 && passed ? "✓" : ""}</td><td rowspan="4"></td></tr>
+            <tr><td>Good</td><td class="nt-tick">${s.avgGPA >= 3.5 && s.avgGPA < 4.5 && passed ? "✓" : ""}</td></tr>
+            <tr><td>Average</td><td class="nt-tick">${s.avgGPA >= 2 && s.avgGPA < 3.5 && passed ? "✓" : ""}</td></tr>
+            <tr><td>Poor</td><td class="nt-tick">${!passed || s.avgGPA < 2 ? "✓" : ""}</td></tr>
+          </table>
+          <p><b>Comments:</b> ${remarks}</p>
+        </div>
       </div>
-
-      <div class="ms-remarks"><b>${bn ? "মন্তব্য:" : "Remarks:"}</b> ${remarks}</div>
-
-      <div class="ms-sign">
-        <div>${signImg(getTeacherSign(row), "ms-sign-teacher")}<span class="ms-sign-line">${bn ? "শ্রেণি শিক্ষক" : "Class Teacher"}</span></div>
-        <div><span class="ms-sign-line">${bn ? "অভিভাবক" : "Guardian"}</span></div>
-        <div>${signImg(typeof PRINCIPAL_SIGN !== "undefined" ? PRINCIPAL_SIGN : "", "ms-sign-principal")}<span class="ms-sign-line">${bn ? "অধ্যক্ষ/প্রধান শিক্ষক" : "Principal / Head Teacher"}</span></div>
+      <div class="nt-sign">
+        <div><span>Guardian Signature</span></div>
+        <div><span>Class Teacher Signature</span></div>
+        <div><span>Head Master Signature</span></div>
       </div>
-
-      <div class="ms-footer">
+      <div class="ms-footer nt-footer">
         <div class="ms-qr">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=${Math.max(180, Math.round(sizeCfg().qr * 3))}x${Math.max(180, Math.round(sizeCfg().qr * 3))}&margin=0&data=${encodeURIComponent(getVerifyUrl(row))}" alt="QR">
-          <span>${bn ? "মার্কশিট যাচাই করতে কিউআর কোড স্ক্যান করুন" : "Scan the QR code to verify this mark sheet"}<br><small>${getVerifyUrl(row)}</small></span>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=0&data=${encodeURIComponent(getVerifyUrl(row))}" alt="QR">
+          <span>Scan the QR code to verify this mark sheet<br><small>${getVerifyUrl(row)}</small></span>
         </div>
         <span class="ms-issue">${issueTimestamp()}</span>
       </div>
