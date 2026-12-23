@@ -295,3 +295,6 @@ select.input{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://ww
 
 .nt-outer{border:none !important}
 .nt-inner{border:3px solid #3d8b37 !important}
+
+.nt-title h2{font-size:32px}
+.nt-exam{font-size:28px;font-weight:800;text-decoration:underline}
