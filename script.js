@@ -436,7 +436,7 @@ function buildReportCardHTML(row){
           <tr><td>Exam</td><td>:</td><td><b>Third Semester</b></td></tr>
           <tr><td>Year Session</td><td>:</td><td><b>${session}</b></td></tr>
           <tr><td>Group</td><td>:</td><td><b>${section || "A"}</b></td></tr>
-          <tr><td>Merit Position</td><td>:</td><td><b>${meritText}</b></td></tr>
+          <tr><td>Merit Position</td><td>:</td><td><b>${rank ? rank + (rank===1?"st":rank===2?"nd":rank===3?"rd":"th") : "-"}</b></td></tr>
           ${serial ? `<tr><td>SL No</td><td>:</td><td><b>${serial}</b></td></tr>` : ""}
         </table>
       </div>
@@ -468,7 +468,7 @@ function buildReportCardHTML(row){
             <tr><td>Average</td><td class="nt-tick">${s.avgGPA >= 2 && s.avgGPA < 3.5 && passed ? "✓" : ""}</td></tr>
             <tr><td>Poor</td><td class="nt-tick">${!passed || s.avgGPA < 2 ? "✓" : ""}</td></tr>
           </table>
-          <p><b>Comments:</b> ${remarks}</p>
+          <p><b>Comments:</b> ${passed ? "Keep up the good work and continue to improve." : "Needs more effort to do better in the next examination."}</p>
         </div>
       </div>
       <div class="nt-sign">
