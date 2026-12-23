@@ -470,20 +470,18 @@ function buildReportCardHTML(row){
           </table>
           <p><b>Comments:</b> ${passed ? "Keep up the good work and continue to improve." : "Needs more effort to do better in the next examination."}</p>
         </div>
+        <div class="nt-qrbox">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data=${encodeURIComponent(qrText)}" alt="QR">
+          <small>${typeof SITE_URL !== "undefined" ? SITE_URL : ""}</small>
+        </div>
       </div>
       <div class="nt-sign">
         <div><span>Guardian Signature</span></div>
         <div><span>Class Teacher Signature</span></div>
         <div><span>Principal Signature</span></div>
       </div>
-      <div class="ms-footer nt-footer">
-        <div class="ms-qr">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data=${encodeURIComponent(qrText)}" alt="QR">
-          <span>Scan the QR code to see this mark sheet<br><small>${typeof SITE_URL !== "undefined" ? SITE_URL : ""}</small></span>
-        </div>
-        <span class="ms-issue nt-issue">Issue Date & Time: ${new Date().toLocaleString("en-GB")}</span>
-      </div>
     </div>
+    <div class="nt-issue-out">Issue Date & Time: ${new Date().toLocaleString("en-GB")}</div>
   </div>`;
 }
 

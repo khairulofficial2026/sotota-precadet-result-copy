@@ -283,3 +283,9 @@ select.input{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://ww
 .nt-exam{font-size:26px;font-weight:800}
 .nt-title h2{font-size:38px}
 .nt-sub,.nt-marks td:first-child{font-weight:700}
+
+.nt-bottom{display:flex;gap:18px;align-items:flex-start;justify-content:space-between}
+.nt-qrbox{text-align:center}
+.nt-qrbox img{width:130px;height:130px}
+.nt-qrbox small{display:block;font-size:10px;color:#666;word-break:break-all;max-width:150px}
+.nt-issue-out{text-align:right;color:#9aa3ad;font-size:11px;padding:4px 2px 0;font-family:"TimesMarksheet","Times New Roman",serif}
