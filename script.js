@@ -43,7 +43,7 @@ const SUBJECT_LABELS_EN = {
   "math":"Math","বা.বি.প(bgs)":"BGS","science":"Science","islamiat":"Religion",
   "hindu dharma 1":"Hindu Religion","gk":"General Knowledge","word book":"Word Book",
   "arabic":"Arabic","quran":"Quran","hindu dharma 2":"Hindu Religion-2",
-  "hater lekha":"Handwriting","chitro":"Drawing","__attendance":"Marks from Teacher"
+  "hater lekha":"Handwriting","chitro":"Drawing","__attendance":"Teacher's Number"
 };
 function subjectLabel(key){
   if(!isBn()) return SUBJECT_LABELS_EN[key] || SUBJECT_LABELS[key] || key;
@@ -393,7 +393,7 @@ function buildReportCardHTML(row){
   const enLabel = k => (typeof SUBJECT_LABELS_EN !== "undefined" && SUBJECT_LABELS_EN[k]) || k;
   const subjectRows = s.items.map(it => `
     <tr>
-      <td class="nt-sub">${it.key === "__attendance" ? "Marks from Teacher" : enLabel(it.key)}</td>
+      <td class="nt-sub">${it.key === "__attendance" ? "Teacher's Number" : enLabel(it.key)}</td>
       <td>${it.max}</td>
       <td>${it.mt2 === null ? "–" : it.mt2}</td>
       <td>${it.sem}</td>
@@ -410,7 +410,7 @@ function buildReportCardHTML(row){
   const classEn = (row["class"] || "").replace("ক্যাডেট ফাইভ", "Cadet-5").replace("CADET-", "Cadet-");
   const nameEn = (row["name"] || "-").split("(")[0].trim();
   const qrText = ["Sotota Pre Cadet School","3rd Semester Result 2026","Name: " + nameEn,"Class: " + classEn + " Roll: " + (row["roll"]||"-"),
-    ...s.items.map(it => (it.key === "__attendance" ? "Marks from Teacher" : enLabel(it.key)) + ": " + it.total + "/" + it.max + " (" + it.grade + ")"),
+    ...s.items.map(it => (it.key === "__attendance" ? "Teacher's Number" : enLabel(it.key)) + ": " + it.total + "/" + it.max + " (" + it.grade + ")"),
     "Total: " + s.totalObtained + "/" + s.totalMax,"GPA: " + s.avgGPA.toFixed(2),"Merit: " + (rank || "-"),"Result: " + (passed ? "Passed" : "Failed")].join("\n");
 
   return `
