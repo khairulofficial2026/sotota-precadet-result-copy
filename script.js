@@ -43,7 +43,7 @@ const SUBJECT_LABELS_EN = {
   "math":"Math","বা.বি.প(bgs)":"BGS","science":"Science","islamiat":"Religion",
   "hindu dharma 1":"Hindu Religion","gk":"General Knowledge","word book":"Word Book",
   "arabic":"Arabic","quran":"Quran","hindu dharma 2":"Hindu Religion-2",
-  "hater lekha":"Handwriting","chitro":"Drawing","__attendance":"Attendance"
+  "hater lekha":"Handwriting","chitro":"Drawing","__attendance":"Marks from Teacher"
 };
 function subjectLabel(key){
   if(!isBn()) return SUBJECT_LABELS_EN[key] || SUBJECT_LABELS[key] || key;
@@ -393,7 +393,7 @@ function buildReportCardHTML(row){
   const enLabel = k => (typeof SUBJECT_LABELS_EN !== "undefined" && SUBJECT_LABELS_EN[k]) || k;
   const subjectRows = s.items.map(it => `
     <tr>
-      <td class="nt-sub">${it.key === "__attendance" ? "Attendance" : enLabel(it.key)}</td>
+      <td class="nt-sub">${it.key === "__attendance" ? "Marks from Teacher" : enLabel(it.key)}</td>
       <td>${it.max}</td>
       <td>${it.mt2 === null ? "–" : it.mt2}</td>
       <td>${it.sem}</td>
@@ -409,6 +409,9 @@ function buildReportCardHTML(row){
   const absent = attItem ? (100 - attItem.sem) : "-";
   const classEn = (row["class"] || "").replace("ক্যাডেট ফাইভ", "Cadet-5").replace("CADET-", "Cadet-");
   const nameEn = (row["name"] || "-").split("(")[0].trim();
+  const qrText = ["Sotota Pre Cadet School","3rd Semester Result 2026","Name: " + nameEn,"Class: " + classEn + " Roll: " + (row["roll"]||"-"),
+    ...s.items.map(it => (it.key === "__attendance" ? "Marks from Teacher" : enLabel(it.key)) + ": " + it.total + "/" + it.max + " (" + it.grade + ")"),
+    "Total: " + s.totalObtained + "/" + s.totalMax,"GPA: " + s.avgGPA.toFixed(2),"Merit: " + (rank || "-"),"Result: " + (passed ? "Passed" : "Failed")].join("\n");
 
   return `
   <div class="report-outer nt-outer">
@@ -417,7 +420,7 @@ function buildReportCardHTML(row){
         <img class="nt-profile" src="profile.jpg" alt="">
         <div class="nt-title">
           <h2>Sotota Pre Cadet School</h2>
-          <p>Nalin Bazar, Gopalpur, Tangail</p>
+          <p>Nalin Bazar, Gopalpur, Tangail</p><p>Mobile: 01718-813251</p>
           <p class="nt-exam">3<sup>rd</sup> Semester Result</p>
           <img class="nt-logo" src="${typeof SCHOOL_LOGO !== "undefined" ? SCHOOL_LOGO : "logo.png"}" alt="" onerror="this.style.display='none'">
         </div>
@@ -427,15 +430,14 @@ function buildReportCardHTML(row){
       <div class="nt-info">
         <table>
           <tr><td>Student Name</td><td>:</td><td><b>${nameEn}</b></td></tr>
-          <tr><td>Father's Name</td><td>:</td><td><b>${father || "-"}</b></td></tr>
-          <tr><td>Mother's Name</td><td>:</td><td><b>${mother || "-"}</b></td></tr>
+          ${father ? `<tr><td>Father's Name</td><td>:</td><td><b>${father}</b></td></tr>` : ""}
+          ${mother ? `<tr><td>Mother's Name</td><td>:</td><td><b>${mother}</b></td></tr>` : ""}
           <tr><td>Student Roll</td><td>:</td><td><b>${String(row["roll"] || "-").padStart(2, "0")}</b></td></tr>
           <tr><td>Class</td><td>:</td><td><b>${classEn}</b></td></tr>
         </table>
         <table>
           <tr><td>Exam</td><td>:</td><td><b>Third Semester</b></td></tr>
           <tr><td>Year Session</td><td>:</td><td><b>${session}</b></td></tr>
-          <tr><td>Group</td><td>:</td><td><b>${section || "A"}</b></td></tr>
           <tr><td>Merit Position</td><td>:</td><td><b>${rank ? rank + (rank===1?"st":rank===2?"nd":rank===3?"rd":"th") : "-"}</b></td></tr>
           ${serial ? `<tr><td>SL No</td><td>:</td><td><b>${serial}</b></td></tr>` : ""}
         </table>
@@ -455,18 +457,16 @@ function buildReportCardHTML(row){
           <tr><th>Result Status</th><th>${passed ? "Passed" : "Failed"}</th></tr>
           <tr><td>Merit Position</td><td>${rank || "-"}</td></tr>
           <tr><td>GPA</td><td>${s.avgGPA.toFixed(2)}</td></tr>
-          <tr><td>Failed Subject</td><td>${s.failCount}</td></tr>
-          <tr><td>Working Days</td><td>100</td></tr>
+          ${s.failCount ? `<tr><td>Failed Subject</td><td>${s.failCount}</td></tr>` : ""}
           <tr><td>Total Present</td><td>${present}</td></tr>
           <tr><td>Total Absent</td><td>${absent}</td></tr>
         </table>
         <div class="nt-behavior">
           <table>
             <tr><th colspan="3">More and Behavior Evaluation</th></tr>
-            <tr><td>Excellent</td><td class="nt-tick">${s.avgGPA >= 4.5 && passed ? "✓" : ""}</td><td rowspan="4"></td></tr>
+            <tr><td>Excellent</td><td class="nt-tick">${s.avgGPA >= 4.5 && passed ? "✓" : ""}</td><td rowspan="3"></td></tr>
             <tr><td>Good</td><td class="nt-tick">${s.avgGPA >= 3.5 && s.avgGPA < 4.5 && passed ? "✓" : ""}</td></tr>
             <tr><td>Average</td><td class="nt-tick">${s.avgGPA >= 2 && s.avgGPA < 3.5 && passed ? "✓" : ""}</td></tr>
-            <tr><td>Poor</td><td class="nt-tick">${!passed || s.avgGPA < 2 ? "✓" : ""}</td></tr>
           </table>
           <p><b>Comments:</b> ${passed ? "Keep up the good work and continue to improve." : "Needs more effort to do better in the next examination."}</p>
         </div>
@@ -474,14 +474,14 @@ function buildReportCardHTML(row){
       <div class="nt-sign">
         <div><span>Guardian Signature</span></div>
         <div><span>Class Teacher Signature</span></div>
-        <div><span>Head Master Signature</span></div>
+        <div><span>Principal Signature</span></div>
       </div>
       <div class="ms-footer nt-footer">
         <div class="ms-qr">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=0&data=${encodeURIComponent(getVerifyUrl(row))}" alt="QR">
-          <span>Scan the QR code to verify this mark sheet<br><small>${getVerifyUrl(row)}</small></span>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data=${encodeURIComponent(qrText)}" alt="QR">
+          <span>Scan the QR code to see this mark sheet<br><small>${typeof SITE_URL !== "undefined" ? SITE_URL : ""}</small></span>
         </div>
-        <span class="ms-issue">${issueTimestamp()}</span>
+        <span class="ms-issue">Issue Date: ${new Date().toLocaleDateString("en-GB")}</span>
       </div>
     </div>
   </div>`;
