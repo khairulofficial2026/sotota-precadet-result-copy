@@ -279,3 +279,7 @@ select.input{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://ww
 
 @font-face{font-family:"TimesMarksheet";src:url("times.ttf") format("truetype");font-weight:400 900}
 .nt-outer,.nt-outer *{font-family:"TimesMarksheet","Times New Roman",Times,serif !important}
+
+.nt-exam{font-size:26px;font-weight:800}
+.nt-title h2{font-size:38px}
+.nt-sub,.nt-marks td:first-child{font-weight:700}
