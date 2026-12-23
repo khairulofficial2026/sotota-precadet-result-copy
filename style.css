@@ -292,3 +292,6 @@ select.input{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://ww
 
 .nt-inner{border:none !important}
 .nt-below{display:flex;justify-content:space-between;color:#9aa3ad;font-size:11px;padding:4px 2px 0;font-family:"TimesMarksheet","Times New Roman",serif}
+
+.nt-outer{border:none !important}
+.nt-inner{border:3px solid #3d8b37 !important}
