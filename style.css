@@ -276,3 +276,6 @@ select.input{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://ww
 .nt-issue{color:#9aa3ad;font-size:11px}
 .nt-exam{font-size:21px}
 .nt-title h2{font-family:"Times New Roman",Times,serif;letter-spacing:.5px}
+
+@font-face{font-family:"TimesMarksheet";src:url("times.ttf") format("truetype");font-weight:400 900}
+.nt-sheet,.nt-sheet *{font-family:"TimesMarksheet","Times New Roman",Times,serif !important}
