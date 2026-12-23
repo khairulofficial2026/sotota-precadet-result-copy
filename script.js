@@ -429,6 +429,7 @@ function buildReportCardHTML(row){
       <div class="nt-academic">ACADEMIC RESULT</div>
       <div class="nt-info">
         <table>
+          ${serial ? `<tr><td colspan="3" class="nt-sl">SL No: ${serial}</td></tr>` : ""}
           <tr><td>Student Name</td><td>:</td><td><b>${nameEn}</b></td></tr>
           ${father ? `<tr><td>Father's Name</td><td>:</td><td><b>${father}</b></td></tr>` : ""}
           ${mother ? `<tr><td>Mother's Name</td><td>:</td><td><b>${mother}</b></td></tr>` : ""}
@@ -439,7 +440,6 @@ function buildReportCardHTML(row){
           <tr><td>Exam</td><td>:</td><td><b>Third Semester</b></td></tr>
           <tr><td>Year Session</td><td>:</td><td><b>${session}</b></td></tr>
           <tr><td>Merit Position</td><td>:</td><td><b>${rank ? rank + (rank===1?"st":rank===2?"nd":rank===3?"rd":"th") : "-"}</b></td></tr>
-          ${serial ? `<tr><td>SL No</td><td>:</td><td><b>${serial}</b></td></tr>` : ""}
         </table>
       </div>
       <table class="nt-marks">
@@ -481,7 +481,7 @@ function buildReportCardHTML(row){
           <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data=${encodeURIComponent(qrText)}" alt="QR">
           <span>Scan the QR code to see this mark sheet<br><small>${typeof SITE_URL !== "undefined" ? SITE_URL : ""}</small></span>
         </div>
-        <span class="ms-issue">Issue Date: ${new Date().toLocaleDateString("en-GB")}</span>
+        <span class="ms-issue nt-issue">Issue Date & Time: ${new Date().toLocaleString("en-GB")}</span>
       </div>
     </div>
   </div>`;
