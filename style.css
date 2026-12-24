@@ -314,3 +314,4 @@ select.input{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://ww
 @media print{.nt-outer,.nt-inner,.nt-below{box-sizing:border-box;max-width:100%}.nt-outer{width:99%;margin:0 auto}}
 .nt-academic{font-weight:900 !important}
 .nt-exam{text-decoration:none !important;border-bottom:none !important}
+@media print{.nt-outer{font-size:17px}.nt-marks{font-size:16px}}
