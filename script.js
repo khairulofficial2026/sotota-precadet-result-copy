@@ -478,7 +478,6 @@ function buildReportCardHTML(row){
         </div>
       </div>
       <div class="nt-sign">
-        <div><span>Guardian Signature</span></div>
         <div><span>Class Teacher Signature</span></div>
         <div><span>Principal Signature</span></div>
       </div>
