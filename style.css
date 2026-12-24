@@ -226,7 +226,7 @@ select.input{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://ww
   .report-outer{width:198mm;height:auto;overflow:hidden;padding:0;margin:0;
     page-break-inside:avoid;break-inside:avoid;}
   .report-inner{min-height:0;width:calc(198mm / var(--fit, 1));height:auto;zoom:var(--fit, 1);}
-  .print-page{height:278mm;overflow:hidden;margin:0;padding:0;
+  .print-page{height:283mm;overflow:hidden;margin:0;padding:0;
     page-break-inside:avoid;break-inside:avoid;page-break-after:always;break-after:page;}
   .print-page:last-child{page-break-after:auto;break-after:auto;}
 }
@@ -300,3 +300,5 @@ select.input{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://ww
 .nt-exam{font-size:28px;font-weight:800;text-decoration:underline}
 
 .nt-exam{font-size:34px}
+
+@media print{.nt-below{display:flex !important;}}
