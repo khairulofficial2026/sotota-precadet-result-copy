@@ -312,3 +312,5 @@ select.input{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://ww
 .nt-inner{border:2px solid #000 !important}
 .nt-qrbox img{width:100px;height:100px}
 @media print{.nt-outer,.nt-inner,.nt-below{box-sizing:border-box;max-width:100%}.nt-outer{width:99%;margin:0 auto}}
+.nt-academic{font-weight:900 !important}
+.nt-exam{text-decoration:none !important;border-bottom:none !important}

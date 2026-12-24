@@ -418,12 +418,11 @@ function buildReportCardHTML(row){
   <div class="report-outer nt-outer">
     <div class="report-inner nt-inner">
       <div class="nt-head">
-        <img class="nt-profile" src="profile.jpg" alt="">
+        <img class="nt-profile" src="logo.png" alt="">
         <div class="nt-title">
           <h2>Sotota Pre Cadet School</h2>
           <p>Nolin Bazar, Gopalpur, Tangail</p><p>Mobile: 01718-813251</p>
           <p class="nt-exam">3<sup>rd</sup> Semester Exam Result 2026</p>
-          <img class="nt-logo" src="${typeof SCHOOL_LOGO !== "undefined" ? SCHOOL_LOGO : "logo.png"}" alt="" onerror="this.style.display='none'">
         </div>
         <table class="nt-grade"><tr><th>Range</th><th>Grade</th><th>GPA</th></tr>${gradeRows}</table>
       </div>
