@@ -412,8 +412,7 @@ function buildReportCardHTML(row){
   const absent = attItem ? (100 - attItem.sem) : "-";
   const classEn = (row["class"] || "").replace("ক্যাডেট ফাইভ", "Cadet-5").replace("CADET-", "Cadet-");
   const nameEn = (row["name"] || "-").split("(")[0].trim();
-  const qrText = ["Sotota Pre Cadet School","Name: " + nameEn,"Class: " + classEn + " Roll: " + (row["roll"]||"-"),"Total: " + s.totalObtained + "/" + s.totalMax,"GPA: " + s.avgGPA.toFixed(2),"Merit: " + (rank || "-")].join("
-");
+  const qrText = ["Sotota Pre Cadet School","Name: " + nameEn,"Class: " + classEn + " Roll: " + (row["roll"]||"-"),"Total: " + s.totalObtained + "/" + s.totalMax,"GPA: " + s.avgGPA.toFixed(2),"Merit: " + (rank || "-")].join("\n");
 
   return `
   <div class="report-outer nt-outer">
