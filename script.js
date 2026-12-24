@@ -480,8 +480,8 @@ function buildReportCardHTML(row){
         <div><span>Principal Signature</span></div>
       </div>
     </div>
-    <div class="nt-below"><span class="nt-web">${typeof SITE_URL !== "undefined" ? SITE_URL : ""}</span><span>Issue Date & Time: ${new Date().toLocaleString("en-GB")}</span></div>
-  </div>`;
+  </div>
+  <div class="nt-below"><span class="nt-web">${typeof SITE_URL !== "undefined" ? SITE_URL : ""}</span><span>Issue Date & Time: ${new Date().toLocaleString("en-GB")}</span></div>`;
 }
 
 // ============ এক পেইজে ফিট ============
