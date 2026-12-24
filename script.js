@@ -427,7 +427,7 @@ function buildReportCardHTML(row){
           <p class="nt-exam">3<sup>rd</sup> Semester Exam Result 2026</p>
           <img class="nt-logo" src="${typeof SCHOOL_LOGO !== "undefined" ? SCHOOL_LOGO : "logo.png"}" alt="" onerror="this.style.display='none'">
         </div>
-        <table class="nt-grade"><tr><th>Range</th><th>Grade</th><th>GP</th></tr>${gradeRows}</table>
+        <table class="nt-grade"><tr><th>Range</th><th>Grade</th><th>GPA</th></tr>${gradeRows}</table>
       </div>
       <div class="nt-academic">ACADEMIC RESULT</div>
       <div class="nt-info">

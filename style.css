@@ -308,3 +308,5 @@ select.input{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://ww
 .nt-behavior th{background:#dff2d8 !important}
 @font-face{font-family:"Charlemagne";src:url("charlemagne.otf") format("opentype")}
 .nt-academic{font-family:"Charlemagne",serif !important}
+.nt-outer{border:4px solid #2e7d32 !important;padding:3px}
+.nt-inner{border:2px solid #000 !important}
