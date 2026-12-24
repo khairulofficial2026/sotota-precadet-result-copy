@@ -302,3 +302,7 @@ select.input{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://ww
 .nt-exam{font-size:44px}
 
 @media print{.nt-below{display:flex !important;}}
+.nt-marks th{background:#dff2d8 !important}
+.nt-total td{background:#dff2d8 !important}
+.nt-status th{background:#f8d7e8 !important}
+.nt-behavior th{background:#dff2d8 !important}
