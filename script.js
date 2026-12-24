@@ -490,7 +490,7 @@ function buildReportCardHTML(row){
 // ============ এক পেইজে ফিট ============
 // প্রতিটা মার্কশিটের আসল উচ্চতা A4 লেআউটে মেপে দেখে; এক পেইজের চেয়ে বড় হলে
 // প্রিন্টে কতটা ছোট করতে হবে (--fit) সেটা বসিয়ে দেয়। ফলে কখনো ২ পেইজ হবে না।
-const A4_CONTENT_PX = 272 * 96 / 25.4; // প্রিন্টে মার্কশিটের উচ্চতা (276mm)
+const A4_CONTENT_PX = 275 * 96 / 25.4; // প্রিন্টে মার্কশিটের উচ্চতা (276mm)
 function fitReportsToA4(root){
   (root || document).querySelectorAll(".report-outer").forEach(outer => {
     const inner = outer.querySelector(".report-inner");
